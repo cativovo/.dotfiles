@@ -218,3 +218,11 @@ jqi() {
       --print-query \
       --preview "jq --color-output {q} $input"
 }
+
+# for thinkpad T14 gen5 only
+# after waking up the laptop, sometimes it can't reconnect to the wifi
+reset-wifi() {
+	sudo modprobe -r ath11k_pci ath11k
+	sleep 1
+	sudo modprobe ath11k_pci
+}
