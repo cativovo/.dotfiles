@@ -8,7 +8,7 @@ vim.opt.breakindent = true
 vim.opt.undofile = true
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
-vim.opt.statuscolumn = [[%!v:lua.require'cativovo.utils'.statuscolumn()]]
+vim.opt.statuscolumn = [[%!v:lua.require'cativovo.config.statuscolumn'()]]
 vim.opt.updatetime = 250
 vim.opt.splitright = true
 vim.opt.list = true
@@ -20,4 +20,5 @@ vim.opt.wrap = false
 -- prevent auto scroll to center when changing buffer using ctr^
 vim.opt.jumpoptions = 'view'
 vim.opt.winborder = 'single'
-vim.opt.scrolloff = 4
+vim.opt.pumborder = 'single'
+vim.opt.scrolloff = 6
