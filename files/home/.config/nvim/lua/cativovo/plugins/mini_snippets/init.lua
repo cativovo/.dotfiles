@@ -23,8 +23,13 @@ local function setup()
 end
 
 local function init()
-    add()
-    setup()
+    vim.api.nvim_create_autocmd({ 'FileType' }, {
+        once = true,
+        callback = function()
+            add()
+            setup()
+        end,
+    })
 end
 
 init()

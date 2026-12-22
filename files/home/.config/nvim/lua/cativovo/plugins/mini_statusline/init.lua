@@ -16,7 +16,7 @@ local function setup()
     end
 
     local function content()
-        local mode, mode_hl = ministatusline.section_mode({ trunc_width = 120 })
+        local _, mode_hl = ministatusline.section_mode({ trunc_width = 120 })
         local git = ministatusline.section_git({ trunc_width = 40 })
         local diff = ministatusline.section_diff({ trunc_width = 75 })
         local diagnostics = ministatusline.section_diagnostics({ trunc_width = 75 })

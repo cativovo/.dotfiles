@@ -7,8 +7,10 @@ local function set_keymaps()
 end
 
 local function init()
-    add()
-    set_keymaps()
+    vim.schedule(function()
+        add()
+        set_keymaps()
+    end)
 end
 
 init()

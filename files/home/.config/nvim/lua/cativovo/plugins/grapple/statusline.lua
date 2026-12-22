@@ -1,16 +1,20 @@
-return function()
-    local keymap = {
-        ['1'] = 'j',
-        ['2'] = 'k',
-        ['3'] = 'l',
-        ['4'] = ';',
-        ['5'] = 'u',
-        ['6'] = 'i',
-        ['7'] = 'o',
-        ['8'] = 'p',
-    }
+local keymap = {
+    ['1'] = 'j',
+    ['2'] = 'k',
+    ['3'] = 'l',
+    ['4'] = ';',
+    ['5'] = 'u',
+    ['6'] = 'i',
+    ['7'] = 'o',
+    ['8'] = 'p',
+}
 
-    local grapple = require('grapple')
+return function()
+    local ok, grapple = pcall(require, 'grapple')
+    if not ok then
+        return ''
+    end
+
     local app = grapple.app()
     local tags, err = grapple.tags()
     if not tags then

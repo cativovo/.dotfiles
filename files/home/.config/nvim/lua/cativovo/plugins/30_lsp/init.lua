@@ -90,10 +90,15 @@ local function setup()
 end
 
 local function init()
-    add()
-    setup()
-    require('cativovo.plugins.30_lsp.go')
-    require('cativovo.plugins.30_lsp.lua')
+    vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
+        once = true,
+        callback = function()
+            add()
+            setup()
+            require('cativovo.plugins.30_lsp.go')
+            require('cativovo.plugins.30_lsp.lua')
+        end,
+    })
 end
 
 init()

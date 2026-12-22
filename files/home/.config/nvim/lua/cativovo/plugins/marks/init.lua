@@ -11,9 +11,14 @@ local function set_keymaps()
 end
 
 local function init()
-    add()
-    setup()
-    set_keymaps()
+    vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
+        once = true,
+        callback = function()
+            add()
+            setup()
+            set_keymaps()
+        end,
+    })
 end
 
 init()
