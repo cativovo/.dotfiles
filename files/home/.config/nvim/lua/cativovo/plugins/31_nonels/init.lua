@@ -18,7 +18,7 @@ local function setup()
 end
 
 local function init()
-    vim.api.nvim_create_autocmd({ 'FileType' }, {
+    vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
         once = true,
         callback = function()
             add()
