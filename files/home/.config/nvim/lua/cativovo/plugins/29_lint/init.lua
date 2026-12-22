@@ -3,13 +3,12 @@ local function add()
 end
 
 local function setup()
-    local lint = require('lint')
     local lint_augroup = vim.api.nvim_create_augroup('lint', { clear = true })
     vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWritePost', 'InsertLeave' }, {
         group = lint_augroup,
         callback = function()
             if vim.bo.modifiable then
-                lint.try_lint()
+                require('lint').try_lint()
             end
         end,
     })

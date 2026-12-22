@@ -14,9 +14,14 @@ local function set_keymaps()
 end
 
 local function init()
-    add()
-    setup()
-    set_keymaps()
+    vim.api.nvim_create_autocmd({ 'FileType' }, {
+        once = true,
+        callback = function()
+            add()
+            setup()
+            set_keymaps()
+        end,
+    })
 end
 
 init()

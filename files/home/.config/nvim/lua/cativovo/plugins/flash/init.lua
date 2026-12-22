@@ -39,9 +39,14 @@ local function set_keymaps(flash)
 end
 
 local function init()
-    add()
-    local flash = setup()
-    set_keymaps(flash)
+    vim.api.nvim_create_autocmd({ 'FileType' }, {
+        once = true,
+        callback = function()
+            add()
+            local flash = setup()
+            set_keymaps(flash)
+        end,
+    })
 end
 
 init()

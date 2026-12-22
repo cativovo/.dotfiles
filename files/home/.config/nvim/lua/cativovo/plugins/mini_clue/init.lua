@@ -49,8 +49,10 @@ local function setup()
 end
 
 local function init()
-    add()
-    setup()
+    vim.schedule(function()
+        add()
+        setup()
+    end)
 end
 
 init()

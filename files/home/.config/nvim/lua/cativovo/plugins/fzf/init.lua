@@ -2,7 +2,7 @@ local function add()
     vim.pack.add({ 'https://github.com/ibhagwan/fzf-lua' })
 end
 
-function setup()
+local function setup()
     local opts = {
         winopts = {
             fullscreen = true,
@@ -54,9 +54,11 @@ local function set_keymaps()
 end
 
 local function init()
-    add()
-    setup()
-    set_keymaps()
+    vim.schedule(function()
+        add()
+        setup()
+        set_keymaps()
+    end)
 end
 
 init()
